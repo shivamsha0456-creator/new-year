@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ek Raaz Hai... 🌙</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#ffd27a;--rose:#ff7fa8;--ink:#fff0f5;--card:rgba(255,255,255,.08);--line:rgba(255,210,122,.3)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.15rem;font-weight:600;color:var(--ink);background:radial-gradient(ellipse at 50% 110%,#4a0e3a 0,#1b0733 50%,#06030f 100%);overflow:hidden}
+#cv{position:fixed;inset:0;z-index:1;width:100%;height:100%}
+#app{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;padding:calc(34px + env(safe-area-inset-top,0px)) 18px calc(18px + env(safe-area-inset-bottom,0px));overflow-y:auto}
+#prog{position:fixed;top:0;left:0;right:0;height:4px;z-index:9;background:rgba(255,255,255,.1)}
+#bar{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--rose));transition:width .8s;box-shadow:0 0 10px var(--rose)}
+#mute{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;z-index:10;width:40px;height:40px;padding:0;font-size:1.1rem;background:var(--card);border:1px solid var(--line);box-shadow:none;color:var(--ink)}
+#stp{font-size:.85rem;opacity:.6;letter-spacing:.14em;text-transform:uppercase;margin-top:4px}
+.s{font-family:'Dancing Script','Segoe Script',cursive;font-weight:700}
+#ttl{font-size:clamp(1.9rem,8vw,3rem);color:var(--gold);text-align:center;margin-top:10px;text-shadow:0 0 22px rgba(255,170,90,.45);line-height:1.15}
+#sub{text-align:center;font-style:italic;opacity:.9;max-width:36ch;margin:8px 0 12px;line-height:1.55;white-space:pre-line}
+#tray{display:flex;gap:6px;margin-bottom:12px}
+#tray span{width:30px;height:38px;border-radius:9px;border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:var(--line);transition:.6s}
+#tray span.on{border:1px solid var(--gold);color:var(--gold);background:rgba(255,210,122,.15);box-shadow:0 0 14px rgba(255,210,122,.6);transform:scale(1.12)}
+#tray span.sp{border:0;width:12px}
+#box{width:100%;max-width:440px;display:flex;flex-direction:column;align-items:center;flex:1;padding-bottom:20px}
+#box.in>*{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+button{font:inherit;font-weight:700;cursor:pointer;border:0;color:#2a0a3d;background:linear-gradient(135deg,var(--gold),var(--rose));padding:12px 26px;border-radius:40px;font-size:1.1rem;box-shadow:0 8px 26px rgba(255,127,168,.35);transition:transform .2s}
+button:active{transform:scale(.94)}
+.hide{display:none!important}
+#nx{animation:rise .6s both}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;width:100%;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.msg{text-align:center;min-height:3em;margin-top:12px;font-size:1.25rem;line-height:1.45;white-space:pre-line;font-style:italic}
+input{width:100%;padding:13px 18px;border-radius:30px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:1.1rem;outline:none;text-align:center}
+.opt{display:block;width:100%;margin-top:10px;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.opt.bad{border-color:#ff6b8a;animation:sh .4s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.big{font-size:clamp(3rem,16vw,6rem);color:var(--gold);text-shadow:0 0 30px rgba(255,170,90,.6);text-align:center}
+.arena{position:relative;width:100%;height:42vh;border-radius:22px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.hg{position:absolute;top:-50px;font-size:2.3rem;cursor:pointer;user-select:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(52vh)}}
+.sky{position:relative;width:100%;height:40vh;border-radius:22px;background:linear-gradient(#06030f,#2b0f45);border:1px solid var(--line)}
+.st{position:absolute;width:58px;height:58px;margin:-29px;padding:0;font-size:1.8rem;background:rgba(255,255,255,.08);box-shadow:none;border:1px solid var(--line);border-radius:50%;color:var(--gold);transition:.2s}
+.st.lit{background:var(--gold);transform:scale(1.25);box-shadow:0 0 30px var(--gold)}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.tile{padding:9px 14px;font-size:1.05rem;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.tile.bad{border-color:#ff6b8a;animation:sh .4s}
+.tile.u{opacity:.25;pointer-events:none}
+.line{min-height:3.4em;width:100%;padding:12px;border-radius:16px;border:1px dashed var(--line);text-align:center;font-size:1.2rem;font-style:italic}
+.hb{font-size:7rem;user-select:none;touch-action:none;cursor:pointer;filter:grayscale(1);transition:filter .3s}
+.hb.on{filter:none;animation:beat .8s infinite}
+@keyframes beat{50%{transform:scale(1.18)}}
+.pr{width:min(300px,80vw);height:12px;border-radius:20px;background:var(--card);border:1px solid var(--line);overflow:hidden;margin-top:10px}
+.pr i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--rose))}
+.scw{position:relative;width:min(330px,88vw);height:160px;border-radius:20px;overflow:hidden;border:2px dashed var(--gold)}
+.scw p{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;text-align:center;font-size:1.25rem;line-height:1.4;background:var(--card);font-style:italic;white-space:pre-line}
+.scw canvas{position:absolute;inset:0;touch-action:none;transition:opacity .8s}
+.note{padding:10px 14px;margin:6px 0;border-radius:14px;background:rgba(255,210,122,.16);border-left:4px solid var(--gold);width:100%;animation:rise .5s both;font-style:italic}
+.paper{text-align:left;max-height:60vh;overflow-y:auto;font-size:1.2rem;line-height:1.8;white-space:pre-wrap;background:#fff6e6;color:#4a2a1a;border-radius:8px;padding:22px;box-shadow:0 0 40px rgba(255,170,90,.4);width:100%}
+#navrow{display:flex;gap:10px;align-items:center;justify-content:center}
+#foot{position:sticky;bottom:0;z-index:5;display:flex;flex-direction:column;align-items:center;gap:8px;flex-shrink:0;padding-top:6px}
+#map{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
+#map button{width:30px;height:30px;padding:0;font-size:.85rem;background:#2b0f45;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+#map button.cur{background:var(--gold);color:#2a0a3d}
+.ghost{background:var(--card)!important;color:var(--ink)!important;box-shadow:none!important;border:1px solid var(--line)!important}
+.hint{max-width:36ch;text-align:center;font-style:italic;color:var(--gold);padding:10px 14px;border-radius:14px;background:rgba(255,210,122,.12);border:1px dashed var(--gold);margin:8px 0;animation:rise .6s both}
+.flick{animation:fl 3s infinite}@keyframes fl{0%,100%{opacity:1}45%{opacity:.35}50%{opacity:1}60%{opacity:.5}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="prog"><div id="bar"></div></div>
+<audio id="bgm" src="song.mp3" loop preload="auto"></audio>
+<button id="mute" class="hide" aria-label="Music">🔊</button>
+<div id="app">
+  <div id="stp"></div>
+  <h1 id="ttl" class="s"></h1>
+  <p id="sub"></p>
+  <div id="tray"></div>
+  <p id="hint" class="hint hide" role="status"></p>
+  <div id="box"></div>
+  <div id="foot"><div id="map"></div><div id="navrow"><button id="pv" class="ghost hide">‹ Pichhla</button><button id="nx" class="hide">Aage badho ›</button></div></div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),box=$('#box'),nx=$('#nx');
+const DAYS=Math.floor((new Date('2027-01-01')-new Date('2025-06-28'))/864e5);
+const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+let ivs=[];const IV=(f,ms)=>{const i=setInterval(f,ms);ivs.push(i);return i};
+const wait=(f,ms)=>{const t=setTimeout(f,ms);ivs.push(t);return t};
+let fails=0;const hintEl=$('#hint');
+function resetHint(){fails=0;hintEl.classList.add('hide')}
+function fail(t){fails++;if(fails>=3){hintEl.textContent='💡 Hint: '+t;hintEl.classList.remove('hide')}}
+
+/* music */
+const bgm=$('#bgm');let muted=false;
+let mstart=false;function startMusic(){if(mstart)return;mstart=true;bgm.volume=0;bgm.play().then(()=>{$('#mute').classList.remove('hide');let v=0;const f=setInterval(()=>{v=Math.min(.7,v+.05);bgm.volume=v;if(v>=.7)clearInterval(f)},200)}).catch(()=>{})}
+$('#mute').onclick=()=>{muted=!muted;bgm.muted=muted;$('#mute').textContent=muted?'🔇':'🔊'};
+
+/* sky + fireworks */
+const cv=$('#cv'),cx=cv.getContext('2d');let W,H,ps=[],stars=[];
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;stars=[...Array(80)].map(()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.3,p:Math.random()*6}))}
+rs();addEventListener('resize',rs);
+function burst(x,y,n=46){const c=['#ffd27a','#ff7fa8','#fff0f5','#c77dff','#ff9a3c'][Math.random()*5|0];for(let i=0;i<n;i++){const a=Math.PI*2*i/n,v=1.5+Math.random()*3.2;ps.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c})}}
+function show(n){for(let i=0;i<n;i++)setTimeout(()=>burst(W*(.15+Math.random()*.7),H*(.12+Math.random()*.45)),i*250)}
+(function loop(t){cx.clearRect(0,0,W,H);stars.forEach(s=>{cx.globalAlpha=.3+.6*Math.abs(Math.sin(t/1000+s.p));cx.fillStyle='#fff0f5';cx.beginPath();cx.arc(s.x,s.y,s.r,0,7);cx.fill()});
+ps=ps.filter(p=>p.l>0);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.04;p.vx*=.985;p.l-=.013;cx.globalAlpha=Math.max(p.l,0);cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,2.2,0,7);cx.fill()});requestAnimationFrame(loop)})(0);
+setInterval(()=>{const h=E('div','',['💖','✨','🌹','💫'][Math.random()*4|0]);h.style.cssText=`position:fixed;z-index:1;bottom:-30px;left:${Math.random()*100}vw;font-size:${14+Math.random()*16}px;opacity:.55;pointer-events:none;transition:transform 9s linear,opacity 9s`;document.body.append(h);requestAnimationFrame(()=>{h.style.transform='translateY(-115vh)';h.style.opacity=0});setTimeout(()=>h.remove(),9500)},1300);
+
+/* secret letters */
+const SEC='ILOVEYOU',tray=$('#tray');
+[...'I LOVE YOU'].forEach(ch=>{const s=E('span',ch===' '?'sp':'','?');s.dataset.c=ch;tray.append(s)});
+const slots=[...tray.children].filter(x=>x.dataset.c!==' ');let got=0;
+function reveal(){const s=slots[got++];s.textContent=s.dataset.c;s.classList.add('on');burst(innerWidth/2,innerHeight/4,24)}
+
+/* mcq helper */
+function mcq(list,done){let i=0;const w=E('div','card'),m=E('p','msg');box.append(w,m);
+ (function q(){if(i>=list.length)return done();resetHint();const x=list[i];w.innerHTML=`<div style="text-align:center;font-size:1.3rem;line-height:1.45;white-space:pre-line">${x.q}</div><div style="text-align:center;opacity:.55;font-size:.9rem;margin-top:4px">${i+1} / ${list.length}</div>`;
+  x.o.forEach((t,k)=>{const b=E('button','opt',t);b.onclick=()=>{if(x.c===k){m.textContent=x.y;w.querySelectorAll('button').forEach(z=>z.disabled=true);i++;wait(()=>{m.textContent='';q()},1900)}else{b.classList.add('bad');m.textContent=x.n||'Nahi jaanu, dil se socho 😏';fail(x.h)}};w.append(b)})})()}
+
+/* STAGES  (L = reveals a letter on done) */
+const S=[
+{t:'Ek Raaz Hai, Jo Aaj Khulega 🌙',s:'Chaand ne kaha, "Muskan ko bata do",\nraat ne kaha, "Abhi thoda intezaar karo..."',r:d=>{
+ const p=E('p','msg flick','');p.style.fontSize='1.35rem';const b=E('button','hide','Haan, hosla hai 🔥');b.style.marginTop='14px';box.append(p,b);
+ const T=`Navneet ne ek raaz chhupaya hai.\n\n8 imtihaan, 8 akshar.\nHar imtihaan paar karoge,\ntoh ek akshar milega.\n\nSab akshar mil gaye,\ntoh wo raaz khulega\njo ${DAYS} din se dil mein hai... 🤍`;let i=0;
+ const t=IV(()=>{p.textContent=T.slice(0,++i);if(i>=T.length){clearInterval(t);b.classList.remove('hide')}},55);
+ b.onclick=()=>{startMusic();d('Imtihaan shuru ✨')}}},
+
+{t:'Shayari ki Adhoori Line 📜',s:'Kuch alfaaz kho gaye hain,\nlauta do, Muskan',L:1,r:d=>mcq([
+ {q:'Tu paas ho toh har lamha khoobsurat lagta hai,\nTu door ho toh ye dil ____ lagta hai',o:['udaas','ameer','tez'],c:0,h:'Jab koi door ho toh dil khush nahi, thoda dukhi rehta hai 🥺',y:'Sahi! Tumhare bina dil sach mein udaas rehta hai 🥺'},
+ {q:'Chaand ko dekha toh tera ____ yaad aaya',o:['phone','chehra','khaana'],c:1,h:'Chaand dekhkar kiska chehra yaad aata hai? Jo ye padh rahi hai uska 😉',y:'Haan, chehra... aur wahi chehra meri neend udaata hai 🌙',n:'Khaana?! Pani puri ko bura lagega 😂'},
+ {q:'Meri har dua mein bas ek hi ____ hai',o:['shor','sawaal','naam'],c:2,h:'Dua mein kiska zikr hota hai? Kisi cheez ka nahi, kisi ke naam ka 💖',y:'Naam tumhara, hamesha tumhara 🤲'},
+ {q:'Mohabbat ka matlab mujhse poochho toh kehta hoon: ____',o:['Monday','Muskan','Meeting'],c:1,h:'Is poori website ka sabse khaas naam, jo har jagah likha hai 😉',y:'Muskan. Poora jawab ek hi lafz mein ❤️',n:'Hehe, "M" se shuru hone wale ko dhyan se dekho 😜'}],d)},
+
+{t:'Taaron ka Ishaara ⭐',s:'Aasman ne ishaare kiye hain,\nunhe yaad rakhna, phir wahi dohrana',L:1,r:d=>{
+ const a=E('div','sky'),m=E('p','msg','Dhyan se dekho...');box.append(a,m);const pos=[[18,28],[50,18],[82,30],[30,72],[70,72]];
+ const B=pos.map(([x,y],i)=>{const b=E('button','st','✦');b.style.left=x+'%';b.style.top=y+'%';a.append(b);return b});
+ let len=3,seq=[],ix=0,ok=false;
+ function lit(i){B[i].classList.add('lit');wait(()=>B[i].classList.remove('lit'),420)}
+ function play(){ok=false;ix=0;m.textContent='Dhyan se dekho...';let k=0;wait(()=>{const t=IV(()=>{if(k>=seq.length){clearInterval(t);ok=true;m.textContent='Ab tumhari baari 🌠';return}lit(seq[k++])},650)},600)}
+ function nr(){seq=[...Array(len)].map(()=>Math.random()*5|0);play()}
+ B.forEach((b,i)=>b.onclick=()=>{if(!ok)return;lit(i);if(i!==seq[ix]){ok=false;m.textContent='Chook gayi 🌙 Phir se dekho...';fail('Har taara jalte waqt uska number ginte jao: 1, 2, 3... phir wahi order dohrao ✨');wait(play,1400);return}
+  if(++ix===seq.length){ok=false;if(len===5){m.textContent='Tumhari yaaddasht ko salaam! 🥹';show(4);d();return}len++;resetHint();m.textContent='Wah! Ab thoda mushkil... ✨';wait(nr,1500)}});
+ wait(nr,500)}},
+
+{t:'Dil ka Taala 🔐',s:'Is taale ki chaabi ek taareekh hai,\njis din meri kismat badli thi (DDMM)',L:1,r:d=>{
+ const i=E('input');i.placeholder='4 digit code';i.maxLength=4;i.inputMode='numeric';const g=E('button','','Kholo 🔓');g.style.marginTop='14px';const m=E('p','msg');box.append(i,g,m);let t=0;
+ g.onclick=()=>{if(i.value!=='2806')fail('Din 28 aur mahina 06 hai, jodke likho: 2806 🗝️');if(i.value==='2806'){m.textContent='Wo din, jab ek ladki ne meri duniya badal di 🥹';g.classList.add('hide');show(5);d()}else{t++;m.textContent=t<3?['Taala bhi hairaan hai, itni jaldi bhool gayi? 🥲','Dil se socho, dimaag se nahi 😤'][t-1]:'Hint: din 28, mahina 06 😭 Itna bhi yaad nahi?'}}}},
+
+{t:'Meri Dhadkan 💓',s:'Dil par haath rakho,\nsuno ye kiske naam dhadakta hai',L:1,r:d=>{
+ const h=E('div','hb','❤️'),p=E('div','pr','<i></i>'),m=E('p','msg','Dabaye rakho...');box.append(h,p,m);let v=0,t,dn=false,pr=false;const bar=p.firstChild;
+ const Lx=['Sun rahi ho?','Ye dhak dhak...','Ye sirf tumhare liye hai','Bas thoda aur...','Dil poora tumhara 💖'];
+ h.onpointerdown=e=>{e.preventDefault();if(dn)return;pr=true;h.classList.add('on');t=IV(()=>{v=Math.min(100,v+1.2);bar.style.width=v+'%';m.textContent=Lx[Math.min(4,v/20|0)];if(navigator.vibrate&&v%10<1.2)navigator.vibrate(30);
+  if(v>=100){dn=true;clearInterval(t);m.textContent=`Ye dhadkan ${DAYS} dinon se\nsirf tumhare naam ki hai 💖`;show(6);d()}},60)};
+ h.onpointerup=h.onpointerleave=h.onpointercancel=()=>{clearInterval(t);if(!dn)h.classList.remove('on');if(pr&&!dn){fail('Ungli mat hatao, dil poora bharne tak dabaye rakho ❤️')}pr=false}}},
+
+{t:'Meri Tareef, Meri Jaan 🙈',s:'Aaj shayar tum bano,\nNavneet ki 3 tareefein likho',L:1,r:d=>{
+ const i=E('input');i.placeholder='Navneet itna... hai';const b=E('button','','Bhejo 💌');b.style.margin='12px 0';const l=E('div');l.style.width='100%';const m=E('p','msg','0 / 3');box.append(i,b,m,l);let n=0;
+ const R=['Aww 🥹 main sharma gaya','Sach mein? Screenshot le raha hoon 📸','Ye line main frame karwa lunga 😌','Bas bas, ab aur nahi 🙈','Meri aankhon mein paani aa gaya (khushi ke) 😭'];
+ const add=()=>{const v=i.value.trim();if(v.length<2){m.textContent='Kuch toh likho, Navneet intezaar kar raha hai 🥺';fail('Bas ek chhoti si pyaari line likho, jaise "Navneet bohot caring hai" 😉');return}
+  l.prepend(E('div','note','“'+v.replace(/</g,'&lt;')+'”'));i.value='';n++;m.textContent=R[(n-1)%R.length]+'\n('+Math.min(n,3)+' / 3)';burst(W/2,H/3,30);if(n===3){wait(()=>{m.textContent+='\nMission complete! Main hawa mein hoon 🎈'},900);d()}};
+ b.onclick=add;i.addEventListener('keydown',e=>{if(e.key==='Enter')add()})}},
+
+{t:'Alfaazon ki Talaash 🧩',s:'Bikhre lafz jod do,\nshayari phir se mukammal ho jayegi',L:1,r:d=>{
+ const Z=['Tu hai toh har raat roshan hai meri','Teri muskaan mein basti hai jaan meri','Tere bina adhoori hai har baat meri'];let q=0;
+ const ln=E('div','line'),ti=E('div','tiles'),m=E('p','msg');box.append(ln,ti,m);
+ function setup(){const w=Z[q].split(' ');let a=[];ln.textContent='';ti.innerHTML='';m.textContent=`Shayari ${q+1} / ${Z.length}`;
+  [...w].sort(()=>Math.random()-.5).forEach(x=>{const b=E('button','tile',x);b.onclick=()=>{a.push(x);b.classList.add('u');ln.textContent=a.join(' ');
+   if(a.length===w.length){if(a.join(' ')===Z[q]){m.textContent='Bilkul sahi! 💖';q++;resetHint();wait(()=>{if(q>=Z.length){ln.textContent='';ti.innerHTML='';m.textContent='Teen shayari, teeno tumhari 🥰';show(4);d()}else setup()},1700)}else{m.textContent='Hmm, lafz ulte-seedhe ho gaye 😜 Phir se!';fail('Ye shayari "'+w.slice(0,2).join(' ')+'..." se shuru hoti hai');wait(setup,1400)}}};ti.append(b)})}
+ setup()}},
+
+{t:'Dhokha Bhi Hai Pyaar Mein 💔',s:'Sirf pyaar pakdo,\ndil todne wale se bachna',L:1,r:d=>{
+ const a=E('div','arena'),m=E('p','msg','Dil pakdo, 💔 se bacho!'),lv=E('div','',''),sc=E('p','s','0 / 10');sc.style.fontSize='1.7rem';lv.style.cssText='font-size:1.5rem;margin-bottom:8px';box.append(lv,a,sc,m);let n=0,l=3;const dr=()=>lv.textContent='❤️'.repeat(l)+'🖤'.repeat(3-l);dr();let done=false;
+ IV(()=>{if(done)return;const bad=Math.random()<.3;const h=E('div','hg',bad?'💔':['💖','💗','💞'][Math.random()*3|0]);h.style.left=Math.random()*85+'%';h.style.animationDuration=(2.6+Math.random()*1.4)+'s';
+  h.onpointerdown=()=>{h.remove();if(bad){l--;dr();m.textContent='Aww! Dil tut gaya 💔';fail('Sirf 💖 aur 💞 par tap karo, 💔 ko mat chhuo, use bas girne do 😉');if(l<=0){n=0;l=3;sc.textContent='0 / 10';dr();m.textContent='Dil bikhar gaya! Phir se shuru 😜'}}else{n++;sc.textContent=n+' / 10';m.textContent=['Shabash!','Aur ek dil!','Pakad liya! 😍','Tez ho tum!'][n%4];if(n>=10){done=true;a.innerHTML='';m.textContent='Saare dil tumhare, par ek mere paas bhi rakho 😌';show(4);d()}}};a.append(h);wait(()=>h.remove(),4500)},620)}},
+
+{t:'Raaz ke Parde 🎟️',s:'Parda hatao, ungli se ragdo,\nshayar ka dil khulega',L:1,r:d=>{
+ const M=['Teri aankhon mein jo sukoon hai,\nwahi meri sabse badi daulat hai ✨','Naye saal ki pehli dua mein bhi,\nbas tera hi naam hoga 🤲','Tujhse milna ek ittefaq nahi tha,\nwo meri kismat ka faisla tha 🤍'];let k=0;
+ const w=E('div','scw'),p=E('p','',''),c=E('canvas');c.width=330;c.height=160;w.append(p,c);const n=E('button','hide','Agla parda 🎟️');n.style.marginTop='14px';const cnt=E('p','msg','Parda 1 / 3');box.append(w,n,cnt);
+ const x=c.getContext('2d');let dr=false,dn=false;
+ function cover(){p.textContent=M[k];c.style.opacity=1;c.style.pointerEvents='auto';dn=false;x.globalCompositeOperation='source-over';const g=x.createLinearGradient(0,0,330,160);g.addColorStop(0,'#c9b8d6');g.addColorStop(1,'#f0c8d6');x.fillStyle=g;x.fillRect(0,0,330,160);x.fillStyle='#7a5c8a';x.font='20px Georgia';x.textAlign='center';x.fillText('✨ yahan ragdo ✨',165,86)}
+ const pos=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*330/r.width,(e.clientY-r.top)*160/r.height]};
+ const er=e=>{if(!dr||dn)return;const[a,b]=pos(e);x.globalCompositeOperation='destination-out';x.beginPath();x.arc(a,b,20,0,7);x.fill()};
+ c.onpointerdown=e=>{dr=true;er(e)};c.onpointermove=er;
+ c.onpointerup=c.onpointerleave=()=>{dr=false;if(dn)return;const dt=x.getImageData(0,0,330,160).data;let q=0;for(let i=3;i<dt.length;i+=16)if(!dt[i])q++;
+  if(q/(dt.length/16)>.45){dn=true;c.style.opacity=0;c.style.pointerEvents='none';burst(W/2,H/3);if(k<2)n.classList.remove('hide');else d()}else fail('Ungli ko poore card par dhire-dhire ghumao, kone-kone tak 👆')};
+ n.onclick=()=>{k++;resetHint();n.classList.add('hide');cnt.textContent='Parda '+(k+1)+' / 3';cover()};cover()}},
+
+{t:'Aakhri Taala 🗝️',s:'8 akshar tumhare paas hain,\nunhe sahi tarteeb mein lagao, raaz khul jayega',r:d=>{
+ const ln=E('div','line s','');ln.style.cssText+='font-size:2.2rem;letter-spacing:.2em';const ti=E('div','tiles'),m=E('p','msg','Pehla akshar kaunsa hai?');box.append(ln,ti,m);let a='',pos=0;
+ [...SEC].sort(()=>Math.random()-.5).forEach(ch=>{const b=E('button','tile',ch);b.style.fontSize='1.4rem';b.onclick=()=>{if(ch!==SEC[pos]){b.classList.add('bad');m.textContent=['Nahi, dil se socho 😏','Ye akshar yahan nahi aata 🌙','Thoda aur sochiye 🤔'][Math.random()*3|0];setTimeout(()=>b.classList.remove('bad'),400);fail('Agla akshar "'+SEC[pos]+'" hai 😉');return}
+  a+=ch;pos++;b.classList.add('u');ln.textContent=a.slice(0,1)+(a.length>1?' '+a.slice(1,5):'')+(a.length>5?' '+a.slice(5):'');m.textContent=pos<8?'Sahi! Aur aage... ✨':'';
+  if(pos===8){ti.innerHTML='';ln.textContent='I LOVE YOU';m.textContent='Taala ghoom raha hai... 🔐';ln.classList.add('flick');wait(()=>{ln.classList.remove('flick');m.textContent='Khul gaya! Raaz yeh tha, Muskan... ❤️';show(14);d('Ab wo khat padho 💌')},2600)}};ti.append(b)})}},
+
+{t:'Tumhare Naam Ek Khat 💌',s:'Alfaaz kam hain,\npar dil ki baat poori hai',r:d=>{
+ const e=E('div','','💌');e.style.cssText='font-size:5.5rem;cursor:pointer;animation:beat .9s infinite';const p=E('div','paper hide');const f=E('div','big s hide','Happy New Year,\nMere Jaanu ❤️');f.style.whiteSpace='pre-line';box.append(e,p,f);
+ const Lt=`Mere jaanu Muskan,
+
+Na jaane kaisa rishta hai tere aur mere darmiyaan
+Na tu mujhse juda reh paati hai na main tujhse anjaan
+
+Teri dhadkan mein mera zikr ho meri saanson mein tera naam rahe
+Tu meri mohabbat ka sukoon bane aur main tera aaraam rahun
+
+Na mohabbat ko lafzon ki zarurat hai na kisi gawaahi ki
+Humari kahaani khud misaal hai ek doosre ki chaahat ki
+
+Kabhi tu meri khamoshi samajhna kabhi main teri aankhein padh lunga
+Tu rooth kar mujhse door jaana main mohabbat se tujhe mana lunga
+
+Teri hansi mein meri khushi meri khushi mein tera noor rahe
+Chahe duniya kitni bhi badal jaaye humara ishq zaroor rahe
+
+Na chaand ki tamanna hai na sitaaron ki farmaish hai
+Mujhe bas tere saath ki chhoti si khwahish hai
+
+Tujhe paana hi mohabbat nahi tujhe samajhna bhi chahta hoon
+Tere har dard mein tera humdard aur har khushi mein tera saathi banna chahta hoon
+
+Kabhi main kamzor padun toh tu mera hausla ban jaana
+Kabhi tu thak jaaye toh main tera sukoon ban jaana
+
+Na tu meri aadat hai na main tera koi guzarta hua khwaab
+Hum dono ek doosre ke dil mein likhi hui ek khoobsurat kitaab
+
+Hamesha sirf tumhara,
+Navneet 💖`;
+ let go=false;e.onclick=()=>{if(go)return;go=true;e.classList.add('hide');$('#sub').textContent='';p.classList.remove('hide');let i=0;
+  const t=IV(()=>{p.textContent=Lt.slice(0,++i);p.scrollTop=p.scrollHeight;if(i>=Lt.length){clearInterval(t);f.classList.remove('hide');show(10);IV(()=>show(2),3000)}},22)}}}
+];
+
+const doneS=new Set();let top_=0;
+function drawMap(cur){const m=$('#map');m.innerHTML='';if(!top_)return;for(let k=0;k<=top_;k++){const b=E('button',k===cur?'cur':'',k===0?'🌙':k===S.length-1?'💌':k);b.setAttribute('aria-label','Page '+(k+1));b.onclick=()=>render(k);m.append(b)}}
+function render(i){ivs.splice(0).forEach(x=>{clearInterval(x);clearTimeout(x)});resetHint();box.classList.remove('in');box.innerHTML='';nx.classList.add('hide');
+ const s=S[i],was=doneS.has(i),last=S.length-1;top_=Math.max(top_,i);drawMap(i);
+ $('#ttl').innerHTML=s.t;$('#sub').textContent=s.s;$('#stp').textContent=i===0||i===last?'':(i<=8?`Imtihaan ${i} / 8`:'Aakhri padav');
+ $('#bar').style.width=((i+1)/S.length*100)+'%';tray.style.display=(i===0||i===last)?'none':'flex';
+ $('#pv').classList.toggle('hide',i===0);$('#pv').onclick=()=>render(i-1);
+ void box.offsetWidth;box.classList.add('in');$('#app').scrollTop=0;
+ const lb=s.L?'Agla imtihaan ›':(i===0?'Imtihaan shuru ✨':(i===last-1?'Ab wo khat padho 💌':null));
+ const showNext=(label,delay)=>{if(i>=last)return;wait(()=>{nx.textContent=label||'Aage badho ›';nx.classList.remove('hide');nx.onclick=()=>render(i+1)},delay)};
+ if(was)showNext(lb,100);
+ s.r(label=>{if(was)return;doneS.add(i);if(s.L)setTimeout(reveal,500);showNext(s.L?'Agla imtihaan ›':label,s.L?1400:200)})}
+render(0);
+</script>
+</body>
+</html>
